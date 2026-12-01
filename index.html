@@ -25,7 +25,7 @@
     }
 
     .app {
-      max-width: 1180px;
+      max-width: 1380px;
       margin: 0 auto;
     }
 
@@ -205,7 +205,7 @@
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_IbaR-DQ23P8myIDPxEE0Qw_8EC_toie";
 
     const NUM_ROWS = 6;
-    const NUM_COLS = 20;
+    const NUM_COLS = 24;
 
     const SYMBOL_NAMES = {
       "": "blank",
@@ -220,6 +220,8 @@
       "√": "square root",
       "(": "open parenthesis",
       ")": "close parenthesis",
+      "[": "open bracket",
+      "]": "close bracket",
       ".": "point"
     };
 
@@ -495,7 +497,7 @@
       const firstLine = rawText.split(/\r?\n/)[0].replace(/\s+/g, "");
       const tokens = [];
       for (const ch of firstLine) {
-        if (/[0-9a-zA-Z+\-*/=^().×÷\\~√]/.test(ch)) {
+        if (/[0-9a-zA-Z+\-*/=^().\[\]×÷\\~√]/.test(ch)) {
           tokens.push(normalizeTypedChar(ch));
         }
       }
@@ -578,7 +580,7 @@
       } else if (e.key === "Delete") {
         e.preventDefault();
         deleteAndShiftLeft(false);
-      } else if (e.key.length === 1 && /[0-9a-zA-Z+\-*/=^().×÷\\~√]/.test(e.key)) {
+      } else if (e.key.length === 1 && /[0-9a-zA-Z+\-*/=^().\[\]×÷\\~√]/.test(e.key)) {
         e.preventDefault();
         const ch = normalizeTypedChar(e.key);
         rows[activeRow][activeCol] = ch;
